@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Lista de Productos</h1>
+
+    <div class="mb-3">
+        <a href="/buscar" class="btn btn-primary">Buscar Producto por ID</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Supplier ID</th>
+            <th>Category ID</th>
+            <th>Cantidad por Unidad</th>
+            <th>Precio Unitario</th>
+            <th>Unidades en Stock</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="producto : ${productos}">
+            <td th:text="${producto.productId}"></td>
+            <td th:text="${producto.productName}"></td>
+            <td th:text="${producto.supplierId}"></td>
+            <td th:text="${producto.categoryId}"></td>
+            <td th:text="${producto.quantityPerUnit}"></td>
+            <td th:text="${producto.unitPrice}"></td>
+            <td th:text="${producto.unitsInStock}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
